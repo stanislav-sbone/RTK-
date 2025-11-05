@@ -1,4 +1,3 @@
-import { useDispatch, useSelector } from "react-redux";
 import "./App.css";
 import type { RootState } from "./app/store";
 import {
@@ -8,13 +7,16 @@ import {
 } from "./features/counter/counterSlice";
 import { useState } from "react";
 import { setLanguage } from "./features/language/languageSlice";
+import { useAppDispatch, useAppSelector } from "./app/hooks";
 
 function App() {
   const [value, setValue] = useState("");
-  const counter = useSelector((state: RootState) => state.counter.value);
-  const language = useSelector((state: RootState) => state.language.language);
+  const counter = useAppSelector((state: RootState) => state.counter.value);
+  const language = useAppSelector(
+    (state: RootState) => state.language.language
+  );
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleClickAmount = () => {
     if (!value) {
